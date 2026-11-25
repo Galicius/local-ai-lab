@@ -1,0 +1,226 @@
+[
+ {
+  "label": "27B-Q4XL",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "vulkan-first"
+ },
+ {
+  "label": "27B-Q4XL",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "vulkan-first"
+ },
+ {
+  "label": "27B-IQ4",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "vulkan-first"
+ },
+ {
+  "label": "27B-IQ4",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "vulkan-first"
+ },
+ {
+  "label": "35B-IQ4",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "vulkan-first"
+ },
+ {
+  "label": "35B-IQ4",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "vulkan-first"
+ },
+ {
+  "label": "gemma26-Q4XL",
+  "model": "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "vulkan-first"
+ },
+ {
+  "label": "gemma26-Q4XL",
+  "model": "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "vulkan-first"
+ },
+ {
+  "label": "27B-Q4XL",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "hip-first"
+ },
+ {
+  "label": "27B-Q4XL",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "hip-first"
+ },
+ {
+  "label": "27B-IQ4",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "hip-first"
+ },
+ {
+  "label": "27B-IQ4",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "hip-first"
+ },
+ {
+  "label": "35B-IQ4",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "hip-first"
+ },
+ {
+  "label": "35B-IQ4",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "hip-first"
+ },
+ {
+  "label": "gemma26-Q4XL",
+  "model": "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "hip-first"
+ },
+ {
+  "label": "gemma26-Q4XL",
+  "model": "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "3"
+  ],
+  "order": "hip-first"
+ }
+]

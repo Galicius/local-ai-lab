@@ -1,0 +1,2 @@
+Does the message explicitly ask for a refund?  yes      100%
+Which team should handle the primary issue?    billing  99%

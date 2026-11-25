@@ -1,0 +1,413 @@
+[
+ {
+  "label": "27B-Q4XL d16k f16",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "16384"
+  ]
+ },
+ {
+  "label": "27B-Q4XL d16k q8",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "16384",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ },
+ {
+  "label": "27B-Q4XL d32k q8",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "32768",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ },
+ {
+  "label": "27B-IQ4 d16k f16",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "16384"
+  ]
+ },
+ {
+  "label": "27B-IQ4 d16k q8",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "16384",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ },
+ {
+  "label": "27B-IQ4 d32k q8",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "32768",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ },
+ {
+  "label": "35B-IQ4 d16k f16",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "16384"
+  ]
+ },
+ {
+  "label": "35B-IQ4 d16k q8",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "16384",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ },
+ {
+  "label": "35B-IQ4 d32k q8",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "32768",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ },
+ {
+  "label": "gemma26-Q4XL d16k f16",
+  "model": "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "16384"
+  ]
+ },
+ {
+  "label": "gemma26-Q4XL d16k q8",
+  "model": "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "16384",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ },
+ {
+  "label": "gemma26-Q4XL d32k q8",
+  "model": "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "32768",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ },
+ {
+  "label": "gemma26-Q4XL d16k f16",
+  "model": "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "16384"
+  ]
+ },
+ {
+  "label": "gemma26-Q4XL d32k q8",
+  "model": "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "backend": "vulkan",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-d",
+   "32768",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0"
+  ]
+ },
+ {
+  "label": "27B-IQ4 fa-off",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-fa",
+   "off"
+  ]
+ },
+ {
+  "label": "27B-IQ4 fa-on",
+  "model": "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-fa",
+   "on"
+  ]
+ },
+ {
+  "label": "35B-IQ4 fa-off",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-fa",
+   "off"
+  ]
+ },
+ {
+  "label": "35B-IQ4 fa-on",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-fa",
+   "on"
+  ]
+ },
+ {
+  "label": "35B-IQ4 ub1024",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "2048",
+   "-n",
+   "64",
+   "-r",
+   "2",
+   "-ub",
+   "1024"
+  ]
+ },
+ {
+  "label": "35B-IQ4 ub2048",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "2048",
+   "-n",
+   "64",
+   "-r",
+   "2",
+   "-ub",
+   "2048"
+  ]
+ },
+ {
+  "label": "35B-IQ4 ub512 p2048",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "2048",
+   "-n",
+   "64",
+   "-r",
+   "2",
+   "-ub",
+   "512"
+  ]
+ },
+ {
+  "label": "35B-Q4XL ncmoe0",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-ncmoe",
+   "0"
+  ]
+ },
+ {
+  "label": "35B-Q4XL ncmoe4",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-ncmoe",
+   "4"
+  ]
+ },
+ {
+  "label": "35B-Q4XL ncmoe8",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-ncmoe",
+   "8"
+  ]
+ },
+ {
+  "label": "35B-Q4XL ncmoe16",
+  "model": "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_XL.gguf",
+  "backend": "hip",
+  "args": [
+   "-p",
+   "512",
+   "-n",
+   "128",
+   "-r",
+   "2",
+   "-ncmoe",
+   "16"
+  ]
+ }
+]

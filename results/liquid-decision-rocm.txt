@@ -1,0 +1,307 @@
+
+d1-Omni-2B Q8_0 on ROCm0
+
+Double charge
+My card was charged twice for order 391. Please refund the duplicate.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "team": {
+      "type": "choice",
+      "choice": "billing",
+      "probabilities": {
+        "billing": 0.965159623784469,
+        "delivery": 0.012340345634292284,
+        "technical": 0.02250003058123854
+      },
+      "confidence": 0.965159623784469
+    },
+    "refund": {
+      "type": "noul",
+      "noul": 0.9490626493390935
+    }
+  },
+  "usage": {
+    "input_tokens": 114,
+    "output_tokens": 0
+  }
+}
+
+Slovenian delivery
+Paket še ni prispel, čeprav sledenje kaže, da je bil dostavljen.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "team": {
+      "type": "choice",
+      "choice": "delivery",
+      "probabilities": {
+        "billing": 0.0030807915208750265,
+        "delivery": 0.9668812917755079,
+        "technical": 0.030037916703617166
+      },
+      "confidence": 0.9668812917755079
+    },
+    "refund": {
+      "type": "noul",
+      "noul": 0.14737123045678724
+    }
+  },
+  "usage": {
+    "input_tokens": 132,
+    "output_tokens": 0
+  }
+}
+
+Overlapping issues
+The app freezes at checkout, but my card shows a pending charge.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "team": {
+      "type": "choice",
+      "choice": "technical",
+      "probabilities": {
+        "billing": 0.1533247838391336,
+        "delivery": 0.006498322577793295,
+        "technical": 0.8401768935830732
+      },
+      "confidence": 0.8401768935830732
+    },
+    "refund": {
+      "type": "noul",
+      "noul": 0.06819350355736704
+    }
+  },
+  "usage": {
+    "input_tokens": 114,
+    "output_tokens": 0
+  }
+}
+
+Status panel showing OK
+Screenshot of a device status panel.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "status": {
+      "type": "choice",
+      "choice": "ok",
+      "probabilities": {
+        "ok": 0.9692201055367959,
+        "error": 0.030779894463203998
+      },
+      "confidence": 0.9692201055367959
+    },
+    "escalate": {
+      "type": "noul",
+      "noul": 0.10984426906724612
+    }
+  },
+  "usage": {
+    "input_tokens": 524,
+    "output_tokens": 0
+  }
+}
+
+Status panel showing E42
+Screenshot of a device status panel.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "status": {
+      "type": "choice",
+      "choice": "error",
+      "probabilities": {
+        "ok": 0.03309247482821831,
+        "error": 0.9669075251717818
+      },
+      "confidence": 0.9669075251717818
+    },
+    "escalate": {
+      "type": "noul",
+      "noul": 0.8750101815653077
+    }
+  },
+  "usage": {
+    "input_tokens": 524,
+    "output_tokens": 0
+  }
+}
+
+Public speech recording
+Public audio recording.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "kind": {
+      "type": "choice",
+      "choice": "speech",
+      "probabilities": {
+        "speech": 0.9682318207224224,
+        "conversation": 0.020314897149873782,
+        "music": 0.011453282127703896
+      },
+      "confidence": 0.9682318207224224
+    },
+    "language": {
+      "type": "choice",
+      "choice": "english",
+      "probabilities": {
+        "english": 0.9629638743495529,
+        "spanish": 0.019668023401223703,
+        "french": 0.017368102249223243
+      },
+      "confidence": 0.9629638743495529
+    },
+    "clarity": {
+      "type": "score",
+      "score": 2.0,
+      "legend": {
+        "0": "Unintelligible",
+        "1": "Partly intelligible",
+        "2": "Clearly intelligible"
+      },
+      "probabilities": {
+        "0": 0.040737663921089726,
+        "1": 0.2018649420332971,
+        "2": 0.7573973940456132
+      },
+      "confidence": 0.7573973940456132
+    }
+  },
+  "usage": {
+    "input_tokens": 566,
+    "output_tokens": 0
+  }
+}
+
+d1-2B Q8_0 on ROCm0
+
+Double charge
+My card was charged twice for order 391. Please refund the duplicate.
+{
+  "model": "d1-2B",
+  "answers": {
+    "team": {
+      "type": "choice",
+      "choice": "billing",
+      "probabilities": {
+        "billing": 0.9914113389287615,
+        "delivery": 0.0013864055374550584,
+        "technical": 0.007202255533783357
+      },
+      "confidence": 0.9914113389287615
+    },
+    "refund": {
+      "type": "noul",
+      "noul": 0.9963527432602536
+    }
+  },
+  "usage": {
+    "input_tokens": 114,
+    "output_tokens": 0
+  }
+}
+
+Slovenian delivery
+Paket še ni prispel, čeprav sledenje kaže, da je bil dostavljen.
+{
+  "model": "d1-2B",
+  "answers": {
+    "team": {
+      "type": "choice",
+      "choice": "delivery",
+      "probabilities": {
+        "billing": 0.005554039560516,
+        "delivery": 0.9558294460966219,
+        "technical": 0.038616514342862035
+      },
+      "confidence": 0.9558294460966219
+    },
+    "refund": {
+      "type": "noul",
+      "noul": 0.6391599185765827
+    }
+  },
+  "usage": {
+    "input_tokens": 132,
+    "output_tokens": 0
+  }
+}
+
+Overlapping issues
+The app freezes at checkout, but my card shows a pending charge.
+{
+  "model": "d1-2B",
+  "answers": {
+    "team": {
+      "type": "choice",
+      "choice": "technical",
+      "probabilities": {
+        "billing": 0.09348934063775115,
+        "delivery": 0.004583618317452383,
+        "technical": 0.9019270410447965
+      },
+      "confidence": 0.9019270410447965
+    },
+    "refund": {
+      "type": "noul",
+      "noul": 0.015040461517534775
+    }
+  },
+  "usage": {
+    "input_tokens": 114,
+    "output_tokens": 0
+  }
+}
+
+Status panel showing OK
+Screenshot of a device status panel.
+{
+  "model": "d1-2B",
+  "answers": {
+    "status": {
+      "type": "choice",
+      "choice": "ok",
+      "probabilities": {
+        "ok": 0.9964903508709492,
+        "error": 0.003509649129050916
+      },
+      "confidence": 0.9964903508709492
+    },
+    "escalate": {
+      "type": "noul",
+      "noul": 0.01713126796503452
+    }
+  },
+  "usage": {
+    "input_tokens": 524,
+    "output_tokens": 0
+  }
+}
+
+Status panel showing E42
+Screenshot of a device status panel.
+{
+  "model": "d1-2B",
+  "answers": {
+    "status": {
+      "type": "choice",
+      "choice": "error",
+      "probabilities": {
+        "ok": 0.004109420423458384,
+        "error": 0.9958905795765417
+      },
+      "confidence": 0.9958905795765417
+    },
+    "escalate": {
+      "type": "noul",
+      "noul": 0.9187242247175571
+    }
+  },
+  "usage": {
+    "input_tokens": 524,
+    "output_tokens": 0
+  }
+}

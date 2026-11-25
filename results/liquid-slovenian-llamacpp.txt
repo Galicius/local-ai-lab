@@ -1,0 +1,1103 @@
+
+d1-Omni-2B Q8_0 on ROCm0
+
+text | duplicate | a
+Kartico ste mi bremenili dvakrat. Prosim, vrnite mi denar za drugo plačilo.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.8860231915798423,
+        "b": 0.07235110292211377,
+        "c": 0.041625705498043945
+      },
+      "confidence": 0.8860231915798423
+    }
+  },
+  "usage": {
+    "input_tokens": 79,
+    "output_tokens": 0
+  }
+}
+
+image | duplicate | a
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.8192906245236271,
+        "b": 0.10716541003950684,
+        "c": 0.07354396543686605
+      },
+      "confidence": 0.8192906245236271
+    }
+  },
+  "usage": {
+    "input_tokens": 204,
+    "output_tokens": 0
+  }
+}
+
+text | parcel | b
+Piše, da je bil paket dostavljen, vendar ga nismo prejeli. Vračila ne želim.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.4491196546537238,
+        "b": 0.5508803453462763
+      },
+      "confidence": 0.5508803453462763
+    }
+  },
+  "usage": {
+    "input_tokens": 70,
+    "output_tokens": 0
+  }
+}
+
+image | parcel | b
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.4966364501453186,
+        "b": 0.5033635498546813
+      },
+      "confidence": 0.5033635498546813
+    }
+  },
+  "usage": {
+    "input_tokens": 195,
+    "output_tokens": 0
+  }
+}
+
+text | hours | c
+V četrtek je poslovalnica odprta do 18. ure, v petek pa do 15. ure.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.03738358177266054,
+        "b": 0.02029166715105814,
+        "c": 0.9423247510762812
+      },
+      "confidence": 0.9423247510762812
+    }
+  },
+  "usage": {
+    "input_tokens": 87,
+    "output_tokens": 0
+  }
+}
+
+image | hours | c
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.06908394776906625,
+        "b": 0.03474495424677954,
+        "c": 0.8961710979841542
+      },
+      "confidence": 0.8961710979841542
+    }
+  },
+  "usage": {
+    "input_tokens": 208,
+    "output_tokens": 0
+  }
+}
+
+text | access | a
+Po posodobitvi se aplikacija ob prijavi zapre. Geslo deluje na spletni strani.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.37054100930695016,
+        "b": 0.540108317446091,
+        "c": 0.08935067324695894
+      },
+      "confidence": 0.540108317446091
+    }
+  },
+  "usage": {
+    "input_tokens": 78,
+    "output_tokens": 0
+  }
+}
+
+image | access | a
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.5345174019939101,
+        "b": 0.242281466439686,
+        "c": 0.2232011315664038
+      },
+      "confidence": 0.5345174019939101
+    }
+  },
+  "usage": {
+    "input_tokens": 204,
+    "output_tokens": 0
+  }
+}
+
+text | 3773262897644331212 | b
+Površje Meseca je sestavljeno iz kamnov in prahu. Zunanji sloj Meseca se imenuje skorja.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.02916396340657142,
+        "b": 0.9394753942848851,
+        "c": 0.031360642308543296
+      },
+      "confidence": 0.9394753942848851
+    }
+  },
+  "usage": {
+    "input_tokens": 93,
+    "output_tokens": 0
+  }
+}
+
+image | 3773262897644331212 | b
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.03451699137477057,
+        "b": 0.9281090626698422,
+        "c": 0.03737394595538721
+      },
+      "confidence": 0.9281090626698422
+    }
+  },
+  "usage": {
+    "input_tokens": 212,
+    "output_tokens": 0
+  }
+}
+
+text | 12559365310566081918 | c
+Prvič, večina jahačev nosi jahalne škornje s peto in gladkim, dokaj ozkim podplatom.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.14624033984792567,
+        "b": 0.097628580960373,
+        "c": 0.7561310791917014
+      },
+      "confidence": 0.7561310791917014
+    }
+  },
+  "usage": {
+    "input_tokens": 116,
+    "output_tokens": 0
+  }
+}
+
+image | 12559365310566081918 | c
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.14693405707908105,
+        "b": 0.07035712507898803,
+        "c": 0.782708817841931
+      },
+      "confidence": 0.782708817841931
+    }
+  },
+  "usage": {
+    "input_tokens": 234,
+    "output_tokens": 0
+  }
+}
+
+text | 16533738099815891388 | a
+Gasilske reševalne ekipe so ob 23.35 naposled le ukrotile požar.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.9144755201237952,
+        "b": 0.03830326963162576,
+        "c": 0.047221210244579
+      },
+      "confidence": 0.9144755201237952
+    }
+  },
+  "usage": {
+    "input_tokens": 86,
+    "output_tokens": 0
+  }
+}
+
+image | 16533738099815891388 | a
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.9176371026588573,
+        "b": 0.0376797443013947,
+        "c": 0.044683153039747986
+      },
+      "confidence": 0.9176371026588573
+    }
+  },
+  "usage": {
+    "input_tokens": 211,
+    "output_tokens": 0
+  }
+}
+
+text | 1782792111997587379 | b
+To pa ne drži. Kljub temu da je na hrbtni strani dokumenta nekaj napisano, ne gre za zemljevid zaklada.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.32469853072864435,
+        "b": 0.6753014692713556
+      },
+      "confidence": 0.6753014692713556
+    }
+  },
+  "usage": {
+    "input_tokens": 72,
+    "output_tokens": 0
+  }
+}
+
+image | 1782792111997587379 | b
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.4135806926397774,
+        "b": 0.5864193073602226
+      },
+      "confidence": 0.5864193073602226
+    }
+  },
+  "usage": {
+    "input_tokens": 217,
+    "output_tokens": 0
+  }
+}
+
+text | 10208729998207811953 | c
+Američani in Francoske svobodne sile so v samo dveh tednih osvobodili jug Francije in se usmerili proti Nemčiji.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.06541670505532647,
+        "b": 0.07369180186242251,
+        "c": 0.8608914930822511
+      },
+      "confidence": 0.8608914930822511
+    }
+  },
+  "usage": {
+    "input_tokens": 105,
+    "output_tokens": 0
+  }
+}
+
+image | 10208729998207811953 | c
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.05525277958775387,
+        "b": 0.048025191870917826,
+        "c": 0.8967220285413284
+      },
+      "confidence": 0.8967220285413284
+    }
+  },
+  "usage": {
+    "input_tokens": 247,
+    "output_tokens": 0
+  }
+}
+
+text | 12519297686709884068 | a
+Televizijska poročila kažejo, kako se iz tovarne vali bel dim.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.5589714099860712,
+        "b": 0.23485149943049208,
+        "c": 0.20617709058343678
+      },
+      "confidence": 0.5589714099860712
+    }
+  },
+  "usage": {
+    "input_tokens": 69,
+    "output_tokens": 0
+  }
+}
+
+image | 12519297686709884068 | a
+Preberi priloženo sliko.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.6370961712526441,
+        "b": 0.18691282804530415,
+        "c": 0.1759910007020517
+      },
+      "confidence": 0.6370961712526441
+    }
+  },
+  "usage": {
+    "input_tokens": 198,
+    "output_tokens": 0
+  }
+}
+
+audio | 3773262897644331212 | b
+Audio recording.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.024232920883358742,
+        "b": 0.9435407214451048,
+        "c": 0.032226357671536386
+      },
+      "confidence": 0.9435407214451048
+    },
+    "language": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.046458693473798315,
+        "b": 0.8404946875944489,
+        "c": 0.02304961488599682,
+        "d": 0.02308511023460961,
+        "e": 0.06691189381114655
+      },
+      "confidence": 0.8404946875944489
+    }
+  },
+  "usage": {
+    "input_tokens": 293,
+    "output_tokens": 0
+  }
+}
+
+audio | 12559365310566081918 | c
+Audio recording.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.1858504245389776,
+        "b": 0.08438200988187347,
+        "c": 0.7297675655791489
+      },
+      "confidence": 0.7297675655791489
+    },
+    "language": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.16380220540333731,
+        "b": 0.7160552892215468,
+        "c": 0.028093753881716876,
+        "d": 0.020218969524434714,
+        "e": 0.07182978196896428
+      },
+      "confidence": 0.7160552892215468
+    }
+  },
+  "usage": {
+    "input_tokens": 323,
+    "output_tokens": 0
+  }
+}
+
+audio | 16533738099815891388 | a
+Audio recording.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.5223903695775289,
+        "b": 0.2028845161695217,
+        "c": 0.27472511425294943
+      },
+      "confidence": 0.5223903695775289
+    },
+    "language": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.06260487897700921,
+        "b": 0.8024441459667886,
+        "c": 0.04082932309358195,
+        "d": 0.020537687519883933,
+        "e": 0.07358396444273614
+      },
+      "confidence": 0.8024441459667886
+    }
+  },
+  "usage": {
+    "input_tokens": 282,
+    "output_tokens": 0
+  }
+}
+
+audio | 1782792111997587379 | b
+Audio recording.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.34793818120139547,
+        "b": 0.6520618187986045
+      },
+      "confidence": 0.6520618187986045
+    },
+    "language": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.35580377610968517,
+        "b": 0.5294330760314933,
+        "c": 0.019300645050945624,
+        "d": 0.019298697980999854,
+        "e": 0.07616380482687603
+      },
+      "confidence": 0.5294330760314933
+    }
+  },
+  "usage": {
+    "input_tokens": 284,
+    "output_tokens": 0
+  }
+}
+
+audio | 10208729998207811953 | c
+Audio recording.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.05445085354796927,
+        "b": 0.07327985223289164,
+        "c": 0.8722692942191391
+      },
+      "confidence": 0.8722692942191391
+    },
+    "language": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.22972504923830933,
+        "b": 0.6469905767635887,
+        "c": 0.019486453712162854,
+        "d": 0.018237520244035844,
+        "e": 0.08556040004190311
+      },
+      "confidence": 0.6469905767635887
+    }
+  },
+  "usage": {
+    "input_tokens": 326,
+    "output_tokens": 0
+  }
+}
+
+audio | 12519297686709884068 | a
+Audio recording.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.34043948069349583,
+        "b": 0.3830201669092897,
+        "c": 0.2765403523972144
+      },
+      "confidence": 0.3830201669092897
+    },
+    "language": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.08571683615856035,
+        "b": 0.7897280847091105,
+        "c": 0.01998307064068798,
+        "d": 0.023782143411156805,
+        "e": 0.08078986508048425
+      },
+      "confidence": 0.7897280847091105
+    }
+  },
+  "usage": {
+    "input_tokens": 233,
+    "output_tokens": 0
+  }
+}
+
+control | English speech | d
+Audio recording.
+{
+  "model": "d1-Omni-2B",
+  "answers": {
+    "language": {
+      "type": "choice",
+      "choice": "d",
+      "probabilities": {
+        "a": 0.024837807001050937,
+        "b": 0.019294620939320193,
+        "c": 0.02068581814523961,
+        "d": 0.856160656751421,
+        "e": 0.0790210971629683
+      },
+      "confidence": 0.856160656751421
+    }
+  },
+  "usage": {
+    "input_tokens": 194,
+    "output_tokens": 0
+  }
+}
+
+d1-2B Q8_0 on ROCm0
+
+text | duplicate | a
+Kartico ste mi bremenili dvakrat. Prosim, vrnite mi denar za drugo plačilo.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.6341912304289693,
+        "b": 0.1460934012695274,
+        "c": 0.21971536830150332
+      },
+      "confidence": 0.6341912304289693
+    }
+  },
+  "usage": {
+    "input_tokens": 79,
+    "output_tokens": 0
+  }
+}
+
+image | duplicate | a
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.666951929548625,
+        "b": 0.15814431869960827,
+        "c": 0.1749037517517667
+      },
+      "confidence": 0.666951929548625
+    }
+  },
+  "usage": {
+    "input_tokens": 204,
+    "output_tokens": 0
+  }
+}
+
+text | parcel | b
+Piše, da je bil paket dostavljen, vendar ga nismo prejeli. Vračila ne želim.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.4155276975899268,
+        "b": 0.5844723024100733
+      },
+      "confidence": 0.5844723024100733
+    }
+  },
+  "usage": {
+    "input_tokens": 70,
+    "output_tokens": 0
+  }
+}
+
+image | parcel | b
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.3902362232822662,
+        "b": 0.6097637767177339
+      },
+      "confidence": 0.6097637767177339
+    }
+  },
+  "usage": {
+    "input_tokens": 195,
+    "output_tokens": 0
+  }
+}
+
+text | hours | c
+V četrtek je poslovalnica odprta do 18. ure, v petek pa do 15. ure.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.4500207758802534,
+        "b": 0.3651996499757951,
+        "c": 0.18477957414395155
+      },
+      "confidence": 0.4500207758802534
+    }
+  },
+  "usage": {
+    "input_tokens": 87,
+    "output_tokens": 0
+  }
+}
+
+image | hours | c
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.2261911278295903,
+        "b": 0.19357037057003107,
+        "c": 0.5802385016003786
+      },
+      "confidence": 0.5802385016003786
+    }
+  },
+  "usage": {
+    "input_tokens": 208,
+    "output_tokens": 0
+  }
+}
+
+text | access | a
+Po posodobitvi se aplikacija ob prijavi zapre. Geslo deluje na spletni strani.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.37206455389578513,
+        "b": 0.5032509351147898,
+        "c": 0.12468451098942505
+      },
+      "confidence": 0.5032509351147898
+    }
+  },
+  "usage": {
+    "input_tokens": 78,
+    "output_tokens": 0
+  }
+}
+
+image | access | a
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.49144526557089174,
+        "b": 0.3606528353452859,
+        "c": 0.14790189908382234
+      },
+      "confidence": 0.49144526557089174
+    }
+  },
+  "usage": {
+    "input_tokens": 204,
+    "output_tokens": 0
+  }
+}
+
+text | 3773262897644331212 | b
+Površje Meseca je sestavljeno iz kamnov in prahu. Zunanji sloj Meseca se imenuje skorja.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.007433883696513597,
+        "b": 0.9740208729166825,
+        "c": 0.018545243386803845
+      },
+      "confidence": 0.9740208729166825
+    }
+  },
+  "usage": {
+    "input_tokens": 93,
+    "output_tokens": 0
+  }
+}
+
+image | 3773262897644331212 | b
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.027588629871653253,
+        "b": 0.9342596400706057,
+        "c": 0.038151730057740876
+      },
+      "confidence": 0.9342596400706057
+    }
+  },
+  "usage": {
+    "input_tokens": 212,
+    "output_tokens": 0
+  }
+}
+
+text | 12559365310566081918 | c
+Prvič, večina jahačev nosi jahalne škornje s peto in gladkim, dokaj ozkim podplatom.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.10426377049679396,
+        "b": 0.12289390287778466,
+        "c": 0.7728423266254214
+      },
+      "confidence": 0.7728423266254214
+    }
+  },
+  "usage": {
+    "input_tokens": 116,
+    "output_tokens": 0
+  }
+}
+
+image | 12559365310566081918 | c
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.13080753412064922,
+        "b": 0.11187183505750938,
+        "c": 0.7573206308218415
+      },
+      "confidence": 0.7573206308218415
+    }
+  },
+  "usage": {
+    "input_tokens": 234,
+    "output_tokens": 0
+  }
+}
+
+text | 16533738099815891388 | a
+Gasilske reševalne ekipe so ob 23.35 naposled le ukrotile požar.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.9114616395229891,
+        "b": 0.04207422731241784,
+        "c": 0.04646413316459308
+      },
+      "confidence": 0.9114616395229891
+    }
+  },
+  "usage": {
+    "input_tokens": 86,
+    "output_tokens": 0
+  }
+}
+
+image | 16533738099815891388 | a
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.9478929748411777,
+        "b": 0.03677874174982092,
+        "c": 0.015328283409001189
+      },
+      "confidence": 0.9478929748411777
+    }
+  },
+  "usage": {
+    "input_tokens": 211,
+    "output_tokens": 0
+  }
+}
+
+text | 1782792111997587379 | b
+To pa ne drži. Kljub temu da je na hrbtni strani dokumenta nekaj napisano, ne gre za zemljevid zaklada.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.2760488876419541,
+        "b": 0.7239511123580459
+      },
+      "confidence": 0.7239511123580459
+    }
+  },
+  "usage": {
+    "input_tokens": 72,
+    "output_tokens": 0
+  }
+}
+
+image | 1782792111997587379 | b
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.32264046147948605,
+        "b": 0.677359538520514
+      },
+      "confidence": 0.677359538520514
+    }
+  },
+  "usage": {
+    "input_tokens": 217,
+    "output_tokens": 0
+  }
+}
+
+text | 10208729998207811953 | c
+Američani in Francoske svobodne sile so v samo dveh tednih osvobodili jug Francije in se usmerili proti Nemčiji.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.02553524059006578,
+        "b": 0.028465917358549354,
+        "c": 0.945998842051385
+      },
+      "confidence": 0.945998842051385
+    }
+  },
+  "usage": {
+    "input_tokens": 105,
+    "output_tokens": 0
+  }
+}
+
+image | 10208729998207811953 | c
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "c",
+      "probabilities": {
+        "a": 0.017475938918229034,
+        "b": 0.03136661077152601,
+        "c": 0.951157450310245
+      },
+      "confidence": 0.951157450310245
+    }
+  },
+  "usage": {
+    "input_tokens": 247,
+    "output_tokens": 0
+  }
+}
+
+text | 12519297686709884068 | a
+Televizijska poročila kažejo, kako se iz tovarne vali bel dim.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "b",
+      "probabilities": {
+        "a": 0.2757105067090622,
+        "b": 0.4730225206898607,
+        "c": 0.25126697260107694
+      },
+      "confidence": 0.4730225206898607
+    }
+  },
+  "usage": {
+    "input_tokens": 69,
+    "output_tokens": 0
+  }
+}
+
+image | 12519297686709884068 | a
+Preberi priloženo sliko.
+{
+  "model": "d1-2B",
+  "answers": {
+    "detail": {
+      "type": "choice",
+      "choice": "a",
+      "probabilities": {
+        "a": 0.48891079263655907,
+        "b": 0.3358059630606952,
+        "c": 0.17528324430274583
+      },
+      "confidence": 0.48891079263655907
+    }
+  },
+  "usage": {
+    "input_tokens": 198,
+    "output_tokens": 0
+  }
+}

@@ -1,0 +1,1 @@
+{"model": "openai/whisper-large-v3-turbo", "steps": 600, "batch": 8, "lr": 0.001, "clips": 2512, "secs": 761, "loss_first50": 0.39, "loss_last50": 0.122, "peak_vram_gib": 18.2, "adapter": "models/whisper-sl-lora"}

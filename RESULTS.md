@@ -88,6 +88,15 @@ Generation at 8K depth is 50.0 tokens/s, so long chats barely slow down. HIP gra
 
 `scripts/chat_bonsai.sh` defaults to 64K; `LONG=1` gives 128K with an 8-bit KV cache.
 
+**Tool calling** (`scripts/tool_calls.py`): 6 OpenAI-style requests with 4 tools, temperature 0. Each is checked for the right tool and arguments: a weather lookup, a currency conversion with ISO codes, a calendar event asked in Slovenian (the date has to come out as 2026-12-03), a file search, a question that needs no tool, and two parallel weather calls.
+
+| Model | Passed | Total time |
+|---|---|---|
+| Bonsai 2.5 27B (`chat_bonsai.sh`) | 6/6 | 6.6 s |
+| Qwen3.8-27B IQ4_XS (`chat.sh`) | 6/6 | 17.5 s |
+
+Both produced identical calls. Six cases is a smoke test; PrismML's own agentic benchmarks are on the model card.
+
 **Help from the community:** the model comes from Qwen3.8-27B, so I checked 0xSero's work. 0xSero publishes no Qwen- or Bonsai-specific skills. Their [model-toolkit](https://github.com/0xSero/model-toolkit) has general agent skills for measuring models: throughput, runtime checks, KL divergence, lm-eval, GPQA, Terminal-Bench and DeepSWE. Their [local-ai-registry](https://github.com/sybil-solutions/local-ai-registry) has a Bonsai 2 recipe for NVIDIA but nothing for RDNA3. Neither is used here yet.
 
 ### Backend and settings
@@ -201,5 +210,5 @@ Small models that answer fixed questions about a text, image or audio clip with 
 ## Open follow-ups
 
 - STT: a real transcription tool on `models/artur_full_v1/best`, with number normalization; a session-grouped ARTUR re-split and retrain for an honest dialogue score; a native speaker's read of the output.
-- LLM: a longer, sampled benchmark (the 12-task set is a smoke test); agentic/tool-calling tests for Bonsai, which is what it's built for; a ROCm profile of Bonsai decode.
+- LLM: a longer, sampled benchmark (the 12-task set is a smoke test); a real agent harness run for Bonsai (only a 6-case tool-calling smoke test so far); a ROCm profile of Bonsai decode.
 - Video: LTX-2.3 and Wan 2.2 14B.

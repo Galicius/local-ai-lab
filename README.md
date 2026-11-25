@@ -10,7 +10,7 @@ What runs well on one consumer AMD GPU, measured rather than guessed: chat LLMs,
 
 | Job | Best setup found | Result |
 |---|---|---|
-| Fast chat (English, code, agents) | [Ternary Bonsai 2.5 27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) Q2_0 + MTP drafting, PrismML llama.cpp fork on ROCm | **~90 tokens/s**, 9/9 checks, 41 s for the 12-task set |
+| Fast chat (English, code, agents) | [Ternary Bonsai 2.5 27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) Q2_0 + MTP drafting, PrismML llama.cpp fork on ROCm | **~90 tokens/s**, 9/9 checks, 41 s for the 12-task set, 6/6 tool calls |
 | Slovenian text | Qwen3.8-27B IQ4_XS, llama.cpp ROCm | 35 tokens/s, best Slovenian of the models tried |
 | Slovenian speech to text | Whisper large-v3-turbo fully fine-tuned on ARTUR | **6.2% WER** on held-out speakers (stock turbo 18.8%), 200x realtime |
 | Text to video | Wan 2.2 TI2V-5B Q8 GGUF in ComfyUI | 5 s of 1280x704 in about 9 minutes |
@@ -87,6 +87,7 @@ Gotchas that cost time:
 | `scripts/bench_llm.py` | llama-bench speed over a config matrix, with peak VRAM |
 | `scripts/server_speed.py` | Real-prompt generation speed through llama-server, including speculative drafting |
 | `scripts/llm_quality.py [filter]` | 12 small tasks (math, logic, JSON, Slovenian, code), answer time and auto-checks |
+| `scripts/tool_calls.py` | Tool-calling smoke test against any OpenAI-compatible server |
 | `scripts/stt_eval.py` | Whisper WER/CER and speed on FLEURS Slovenian (whisper.cpp or PyTorch) |
 | `scripts/fetch_artur.sh`, `artur_prepare.py` | Download ARTUR and build speaker-disjoint splits |
 | `scripts/stt_train.py` | Full or LoRA Whisper fine-tune on ARTUR, resumable |

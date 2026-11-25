@@ -1,0 +1,12 @@
+{"label": "bonsai-q2-mtp2", "case": "weather", "pass": true, "calls": [["get_weather", {"city": "Maribor"}]], "content": "", "secs": 1.7}
+{"label": "bonsai-q2-mtp2", "case": "currency", "pass": true, "calls": [["convert_currency", {"amount": 250, "source": "EUR", "target": "USD"}]], "content": "", "secs": 0.9}
+{"label": "bonsai-q2-mtp2", "case": "event_sl", "pass": true, "calls": [["create_event", {"title": "Sestanek z Ano", "date": "2026-12-03", "time": "14:30"}]], "content": "", "secs": 1.7}
+{"label": "bonsai-q2-mtp2", "case": "files", "pass": true, "calls": [["search_files", {"query": "ARTUR corpus"}]], "content": "", "secs": 0.7}
+{"label": "bonsai-q2-mtp2", "case": "no_tool", "pass": true, "calls": [], "content": "17 × 3 = **51**", "secs": 0.6}
+{"label": "bonsai-q2-mtp2", "case": "two_tools", "pass": true, "calls": [["get_weather", {"city": "Ljubljana"}], ["get_weather", {"city": "Koper"}]], "content": "", "secs": 1.0}
+{"label": "qwen3.8-27b-iq4xs", "case": "weather", "pass": true, "calls": [["get_weather", {"city": "Maribor"}]], "content": "", "secs": 2.8}
+{"label": "qwen3.8-27b-iq4xs", "case": "currency", "pass": true, "calls": [["convert_currency", {"amount": 250, "source": "EUR", "target": "USD"}]], "content": "", "secs": 2.5}
+{"label": "qwen3.8-27b-iq4xs", "case": "event_sl", "pass": true, "calls": [["create_event", {"title": "Sestanek z Ano", "date": "2026-12-03", "time": "14:30"}]], "content": "", "secs": 4.5}
+{"label": "qwen3.8-27b-iq4xs", "case": "files", "pass": true, "calls": [["search_files", {"query": "ARTUR corpus"}]], "content": "", "secs": 1.8}
+{"label": "qwen3.8-27b-iq4xs", "case": "no_tool", "pass": true, "calls": [], "content": "17 × 3 = **51**", "secs": 3.1}
+{"label": "qwen3.8-27b-iq4xs", "case": "two_tools", "pass": true, "calls": [["get_weather", {"city": "Ljubljana"}], ["get_weather", {"city": "Koper"}]], "content": "", "secs": 2.8}

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" width="760" height="356" role="img" aria-label="Ternary Bonsai 2.5 27B real-prompt generation speed on RX 7900 XT (ROCm)">
+  <rect x="0.5" y="0.5" width="759" height="355" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="24" y="34" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" font-weight="600">Ternary Bonsai 2.5 27B — Real-Prompt Speed on RX 7900 XT (ROCm)</text>
+  <text x="24" y="54" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="12">5 prompts × 768 new tokens via llama-server (scripts/server_speed.py) · higher is faster</text>
+
+  <!-- Grid lines for 0, 25, 50, 75, 100 tok/s (x from 240 to 660 -> width 420, 4.2 px per tok/s) -->
+  <g stroke="#21262d" stroke-width="1">
+    <line x1="240" y1="74" x2="240" y2="314"/>
+    <line x1="345" y1="74" x2="345" y2="314"/>
+    <line x1="450" y1="74" x2="450" y2="314"/>
+    <line x1="555" y1="74" x2="555" y2="314"/>
+    <line x1="660" y1="74" x2="660" y2="314"/>
+  </g>
+  <g fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">
+    <text x="240" y="334">0</text>
+    <text x="345" y="334">25</text>
+    <text x="450" y="334">50</text>
+    <text x="555" y="334">75</text>
+    <text x="660" y="334">100 tok/s</text>
+  </g>
+
+  <!-- Row 1: Fork PQ2_0-mtp (draft 2) = 90.6 (380.5 px) -->
+  <text x="228" y="95" fill="#e6edf3" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" text-anchor="end">Fork · PQ2_0-mtp (draft 2)</text>
+  <rect x="240" y="80" width="380.5" height="20" rx="4" fill="#db2777"/>
+  <text x="628" y="95" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">90.6 tok/s (66%)</text>
+
+  <!-- Row 2: Fork Q2_0-mtp (draft 2) = 89.4 (375.5 px) -->
+  <text x="228" y="125" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" text-anchor="end">Fork · Q2_0-mtp (draft 2) ★</text>
+  <rect x="240" y="110" width="375.5" height="20" rx="4" fill="#ec4899"/>
+  <text x="623" y="125" fill="#f0f6fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">89.4 tok/s (66%)</text>
+
+  <!-- Row 3: Stock Q2_0-mtp (draft 3) = 77.3 (324.7 px) -->
+  <text x="228" y="155" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" text-anchor="end">Stock · Q2_0-mtp (draft 3)</text>
+  <rect x="240" y="140" width="324.7" height="20" rx="4" fill="#388bfd"/>
+  <text x="572" y="155" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">77.3 tok/s (58%)</text>
+
+  <!-- Row 4: Fork PTQ1_0-mtp (draft 2) = 66.2 (278.0 px) -->
+  <text x="228" y="185" fill="#c9d1d9" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" text-anchor="end">Fork · PTQ1_0-mtp (draft 2)</text>
+  <rect x="240" y="170" width="278.0" height="20" rx="4" fill="#d29922"/>
+  <text x="526" y="185" fill="#c9d1d9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">66.2 tok/s (67%)</text>
+
+  <!-- Row 5: Fork Q2_0 (no draft) = 53.7 (225.5 px) -->
+  <text x="228" y="215" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" text-anchor="end">Fork · Q2_0 (no draft)</text>
+  <rect x="240" y="200" width="225.5" height="20" rx="4" fill="#6e7681"/>
+  <text x="473" y="215" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">53.7 tok/s</text>
+
+  <!-- Row 6: Stock Q2_0 (no draft) = 47.3 (198.7 px) -->
+  <text x="228" y="245" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" text-anchor="end">Stock · Q2_0 (no draft)</text>
+  <rect x="240" y="230" width="198.7" height="20" rx="4" fill="#484f58"/>
+  <text x="446" y="245" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">47.3 tok/s</text>
+
+  <!-- Row 7: Fork PTQ1_0-mtp (draft 3) = 44.1 (185.2 px) -->
+  <text x="228" y="275" fill="#f85149" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" text-anchor="end">Fork · PTQ1_0-mtp (draft 3)</text>
+  <rect x="240" y="260" width="185.2" height="20" rx="4" fill="#da3633"/>
+  <text x="433" y="275" fill="#ffa198" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">44.1 tok/s (57%)</text>
+
+  <!-- Row 8: Fork PTQ1_0-mtp (draft 4) = 21.6 (90.7 px) -->
+  <text x="228" y="305" fill="#f85149" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12.5" text-anchor="end">Fork · PTQ1_0-mtp (draft 4)</text>
+  <rect x="240" y="290" width="90.7" height="20" rx="4" fill="#b62324"/>
+  <text x="338" y="305" fill="#ffa198" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">21.6 tok/s (50%)</text>
+
+  <text x="736" y="334" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11" text-anchor="end">★ used by scripts/chat_bonsai.sh · (%) = draft acceptance</text>
+</svg>

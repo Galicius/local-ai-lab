@@ -143,6 +143,19 @@ The first shard of `UD-IQ4_XS` is 19.1 GiB and `UD-IQ3_XXS` 16.0 GiB, so neither
 - **llama.cpp's `--fit` doesn't help here.** It aborts when any `-ot` is set. Without the `-ot`, it picked a split that ran at 77.6 tok/s (64K) and 37.7 (128K), against 89 and 84 for the script's choice.
 - **Reasoning effort is `xhigh`, `high` (default), `low` or `off`.** Passing `medium` returns HTTP 500 from the chat template.
 
+**Flags from a community recipe** ([sybil-solutions' Intel Arc B390 launch](https://github.com/sybil-solutions/local-ai-registry/blob/main/registry/launches/llama.cpp-vulkan-qwen4-35b-a3b-ud-q4-k-xl-mtp-vision-512k-b390.json)). Its `QWEN4_*` speedups are patches in a custom image, not upstream. The upstream flags were tested here after warming the page cache, alternating with the baseline (baseline 92.6, 92.7 and 92.8 tok/s):
+
+| Change | Tokens/s |
+|---|---|
+| 8-bit KV cache for the draft layer (`-ctkd q8_0 -ctvd q8_0`) | 93.5, 93.4 |
+| `--spec-draft-backend-sampling` | 92.6 |
+| Both | 93.4 |
+| Draft 1 token instead of 2 | 90.9 |
+
+The draft-layer 8-bit KV cache is now in `chat_qwen4.sh`, which then ran at 92.0 tok/s at 64K. **The page cache matters more than any flag.** The engram table is read from disk per token, and right after 90 GB of downloads evicted it, the same config ran at 54 tok/s until it warmed up.
+
+**ExLlamaV3 (EXL3) doesn't work on this card yet.** Two EXL3 quants were tried: [0xSero's experts-only 3.0 bpw](https://huggingface.co/0xSero/Qwen4-35B-A3B-EXL3-MCG3) and turboderp's 3.17 bpw. Both ran on exllamav3 1.7.0's prebuilt ROCm wheel with torch 2.13.0+rocm10.0.0. Both crash on gfx1100 with `Memory access fault ... on address 0x600400000` and `sq_intr` errors in the kernel log, as in [exllamav3#668](https://github.com/turboderp-org/exllamav3/issues/668). The automatic split faults while loading. A single-device load (`model.load(device=0)`, 18.2 GiB for 0xSero's quant, 15.0 GiB for turboderp's) gets to generation, but produced unrelated text before faulting. Setup notes for anyone retrying: AMD's pip ROCm needs `torch[device-gfx1100]` and `rocm[libraries,device-gfx1100]`. Without them every kernel fails with `device kernel image is invalid`.
+
 Quality, from the 12-task smoke test above: 9/9 at both reasoning levels. Slovenian at default reasoning read as correct and natural. At low reasoning it made small slips ("ekpipe", "kakšna pomembna sestanka"). Not checked by a native speaker.
 
 ### Backend and settings
@@ -252,6 +265,7 @@ Small models that answer fixed questions about a text, image or audio clip with 
 | 2026-11-25 | Report only leak-free ARTUR numbers | Some dialogue sessions were split across train and test |
 | 2026-11-25 | Add Ternary Bonsai 2.5 27B as the fast chat model, keep Qwen3.8-27B for Slovenian | 2.5x the tokens/s and half the answer time, same checks passed; Slovenian clearly worse |
 | 2026-11-25 | Bonsai on the PrismML fork with Q2_0-mtp, drafting 2 tokens | 89 tok/s vs 77 on stock llama.cpp; PTQ1_0 drafting is slow on HIP |
+| 2026-12-05 | Skip ExLlamaV3 for Qwen4 on this card | Both EXL3 quants tried fault on gfx1100 (exllamav3#668) |
 | 2026-12-05 | Qwen4-35B-A3B UD-IQ3_XXS becomes the fast chat model, with MTP 2, a 1.5 GB expert cache and RAM offload sized from free VRAM | 89 tok/s at 64K, fastest time to answer (22 s at reasoning low, 37 s default), 6/6 tool calls in 5.5 s |
 
 ## Open follow-ups

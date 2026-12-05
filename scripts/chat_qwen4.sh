@@ -26,10 +26,11 @@ if (( ncmoe > 24 )); then
 fi
 echo "VRAM free $free MiB -> experts of $ncmoe layers in RAM, cache $CACHE MiB, context $CTX" >&2
 
-# --load-mode none: mmap loading stalled for minutes under RAM pressure. -ot keeps the 10.7 GiB engram table on disk.
+# --load-mode none: mmap loading stalled for minutes under RAM pressure. -ot keeps the 10.7 GiB engram table on disk;
+# its rows are read through the page cache, so the first minutes after big file copies run slower (54 vs 92 tok/s seen).
 exec third_party/llama.cpp-master/build-hip/bin/llama-server -m "$M" \
   --host 127.0.0.1 --port 8080 -ngl 99 -fa on -np 1 -c "$CTX" \
   --load-mode none --lazy-mode on -ot per_layer_token_embd=CPU \
   -ncmoe "$ncmoe" --moe-cache-mib "$CACHE" \
-  --spec-type draft-mtp --spec-draft-n-max 2 \
+  --spec-type draft-mtp --spec-draft-n-max 2 -ctkd q8_0 -ctvd q8_0 \
   --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0 "$@"

@@ -10,7 +10,7 @@ Everything here is backed by runnable scripts in [`scripts/`](scripts/) and raw 
 
 | Workload | Best setup found | Measured result | Run it |
 |---|---|---|---|
-| **Fast chat, code & tool calling** | [Qwen4-35B-A3B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) `UD-IQ3_XXS` with MTP drafting and a GPU expert cache, upstream `llama.cpp` (ROCm) | **~89 tok/s at 64K context**, 9/9 checks in **22 s** (reasoning low), 6/6 tool calls in **5.5 s** | [`scripts/chat_qwen4.sh`](scripts/chat_qwen4.sh) |
+| **Fast chat, code & tool calling** | [Qwen4-35B-A3B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) `UD-IQ3_XXS` with MTP drafting and a GPU expert cache, upstream `llama.cpp` (ROCm) | **~92 tok/s at 64K context**, 9/9 checks in **22 s** (reasoning low), 6/6 tool calls in **5.5 s** | [`scripts/chat_qwen4.sh`](scripts/chat_qwen4.sh) |
 | **Fast chat with less VRAM** | [Ternary Bonsai 2.5 27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) `Q2_0-mtp` on PrismML's `llama.cpp` fork (ROCm) | **~90 tok/s**, 9/9 checks in **41 s**, 6/6 tool calls in **6.6 s** | [`scripts/chat_bonsai.sh`](scripts/chat_bonsai.sh) |
 | **Slovenian chat & writing** | Qwen3.8-27B `IQ4_XS` on upstream `llama.cpp` (ROCm) | **35 tok/s**, 9/9 checks in **77 s**, 6/6 tool calls in **17.5 s** | [`scripts/chat.sh`](scripts/chat.sh) |
 | **Slovenian speech-to-text** | Whisper `large-v3-turbo` fully fine-tuned on ARTUR 1.0 (PyTorch ROCm) | **6.23% WER** on leak-free held-out speakers (stock **18.77%**), **203x realtime** | [`scripts/artur_eval.py`](scripts/artur_eval.py) |
@@ -44,13 +44,13 @@ scripts/remote.sh up|down|status
 
 ### 1. Qwen4-35B-A3B on a 20 GB card: MTP drafting plus a GPU expert cache
 
-Qwen4-35B-A3B's smallest sensible GGUF (`UD-IQ3_XXS`, 16 GiB of transformer weights plus a 10.7 GiB embedding table kept on disk) doesn't fit the card with context. Three flags on upstream `llama.cpp` get it to **~89 tok/s at 64K context** on [`scripts/server_speed.py`](scripts/server_speed.py)-style prompts:
+Qwen4-35B-A3B's smallest sensible GGUF (`UD-IQ3_XXS`, 16 GiB of transformer weights plus a 10.7 GiB embedding table kept on disk) doesn't fit the card with context. Three flags on upstream `llama.cpp` get it to **~92 tok/s at 64K context** on [`scripts/server_speed.py`](scripts/server_speed.py)-style prompts:
 
 - `--spec-type draft-mtp --spec-draft-n-max 2` uses the MTP layer built into the file: **58 → 84 tok/s**.
 - `-ncmoe N` keeps the experts of N layers in system RAM, and `--moe-cache-mib 1500` caches the ones in use on the GPU. Without the cache each RAM layer costs 2-2.5 tok/s (llama-bench); with it, 8 layers in RAM still run at 90 tok/s with drafting.
 - `--load-mode none` avoids a multi-minute mmap stall when RAM is under pressure.
 
-[`scripts/chat_qwen4.sh`](scripts/chat_qwen4.sh) picks N from the VRAM free at start: 89 tok/s at 64K and 84 at 128K on an idle desktop, 73 at 64K with 4 GB of VRAM taken by other apps. It passed 9/9 checks in 22 s (reasoning low) and 6/6 tool calls in 5.5 s, faster to answer than Bonsai below. Details are in [RESULTS.md](RESULTS.md#qwen4-35b-a3b-added-2026-12-05).
+[`scripts/chat_qwen4.sh`](scripts/chat_qwen4.sh) picks N from the VRAM free at start: 89-92 tok/s at 64K and 84 at 128K on an idle desktop, 73 at 64K with 4 GB of VRAM taken by other apps. It passed 9/9 checks in 22 s (reasoning low) and 6/6 tool calls in 5.5 s, faster to answer than Bonsai below. ExLlamaV3 (EXL3) quants of Qwen4 crash on this card for now ([exllamav3#668](https://github.com/turboderp-org/exllamav3/issues/668)). Details are in [RESULTS.md](RESULTS.md#qwen4-35b-a3b-added-2026-12-05).
 
 ### 2. Fast LLMs on RDNA3: Bonsai + MTP drafting (and the `PTQ1_0` trap)
 

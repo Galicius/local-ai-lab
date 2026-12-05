@@ -1,12 +1,13 @@
 # Local AI test results
 
-Tested 2026-11-04 to 2026-11-25 on one AMD Radeon RX 7900 XT (20 GB) under CachyOS. The full hardware and software list is in the [README](README.md#hardware-and-software). Raw data is in `results/`.
+Tested 2026-11-04 to 2026-12-05 on one AMD Radeon RX 7900 XT (20 GB) under CachyOS. The full hardware and software list is in the [README](README.md#hardware-and-software). Raw data is in `results/`.
 
 ## Recommendations
 
 | Job | Use | Start with |
 |---|---|---|
-| Fast chat, code, agents (English) | Ternary Bonsai 2.5 27B Q2_0 + MTP on the PrismML llama.cpp fork, ROCm | `scripts/chat_bonsai.sh` |
+| Fast chat, code, agents | Qwen4-35B-A3B UD-IQ3_XXS + MTP and an expert cache on upstream llama.cpp, ROCm | `scripts/chat_qwen4.sh` |
+| Fast chat when VRAM is tight (other GPU apps open) | Ternary Bonsai 2.5 27B Q2_0 + MTP on the PrismML llama.cpp fork, ROCm | `scripts/chat_bonsai.sh` |
 | Slovenian text | Qwen3.8-27B IQ4_XS on ROCm | `scripts/chat.sh` |
 | Long output where tokens/s matters | Bonsai (above); before that, Qwen3.6-35B-A3B IQ4_XS on ROCm | See below |
 | Speech to text (Slovenian) | Whisper turbo fully fine-tuned on ARTUR (`models/artur_full_v1/best`), PyTorch ROCm | `scripts/artur_eval.py` and `scripts/stt_eval.py` score it; no transcription tool yet |
@@ -19,7 +20,9 @@ Tested 2026-11-04 to 2026-11-25 on one AMD Radeon RX 7900 XT (20 GB) under Cachy
 
 | Model | Backend | Auto-checks | Answered | Total time | Median | Tokens/s |
 |---|---|---|---|---|---|---|
-| **Ternary Bonsai 2.5 27B Q2_0 + MTP** | ROCm, PrismML fork | 9/9 | 12/12 | **41 s** | **1.9 s** | 94 |
+| **Qwen4-35B-A3B UD-IQ3_XXS + MTP, reasoning low** | ROCm, llama.cpp `e339c7d` | 9/9 | 12/12 | **22 s** | **1.6 s** | 98 |
+| Qwen4-35B-A3B UD-IQ3_XXS + MTP, default reasoning | ROCm, llama.cpp `e339c7d` | 9/9 | 12/12 | 37 s | 2.5 s | 100 |
+| Ternary Bonsai 2.5 27B Q2_0 + MTP | ROCm, PrismML fork | 9/9 | 12/12 | 41 s | 1.9 s | 94 |
 | Ternary Bonsai 2.5 27B, reasoning effort medium | ROCm, PrismML fork | 9/9 | 12/12 | 46 s | 3.0 s | 100 |
 | Qwen3.8-27B IQ4_XS | ROCm | 9/9 | 12/12 | 77 s | 4.3 s | 35 |
 | gemma-4-26B Q4_K_XL | Vulkan | 8/9 | 11/12 | 91 s | 4.5 s | 118 |
@@ -92,12 +95,55 @@ Generation at 8K depth is 50.0 tokens/s, so long chats barely slow down. HIP gra
 
 | Model | Passed | Total time |
 |---|---|---|
+| Qwen4-35B-A3B (`chat_qwen4.sh`) | 6/6 | 5.5 s |
 | Bonsai 2.5 27B (`chat_bonsai.sh`) | 6/6 | 6.6 s |
 | Qwen3.8-27B IQ4_XS (`chat.sh`) | 6/6 | 17.5 s |
 
 Both produced identical calls. Six cases is a smoke test; PrismML's own agentic benchmarks are on the model card.
 
 **Help from the community:** the model comes from Qwen3.8-27B, so I checked 0xSero's work. 0xSero publishes no Qwen- or Bonsai-specific skills. Their [model-toolkit](https://github.com/0xSero/model-toolkit) has general agent skills for measuring models: throughput, runtime checks, KL divergence, lm-eval, GPQA, Terminal-Bench and DeepSWE. Their [local-ai-registry](https://github.com/sybil-solutions/local-ai-registry) has a Bonsai 2 recipe for NVIDIA but nothing for RDNA3. Neither is used here yet.
+
+### Qwen4-35B-A3B (added 2026-12-05)
+
+[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) is a multimodal MoE with 3B active parameters. Unsloth's GGUFs come in two shards. The first holds the transformer and a built-in MTP draft layer. The second (10.7 GiB, the same in every quant) is the "engram" per-layer embedding table, which [Unsloth's guide](https://unsloth.ai/docs/models/qwen4) keeps off the GPU with `-ot per_layer_token_embd=CPU` and `--lazy-mode on`. Support landed in llama.cpp `74e7f44` (#33626). This build is `e339c7d`, in the `third_party/llama.cpp-master` worktree.
+
+The first shard of `UD-IQ4_XS` is 19.1 GiB and `UD-IQ3_XXS` 16.0 GiB, so neither fits the card fully once context and the desktop are counted. Two flags make up the difference. `-ncmoe N` keeps the experts of the first N layers in system RAM. `--moe-cache-mib` keeps a GPU cache of the experts those layers actually use.
+
+**Real prompts through llama-server** (`scripts/server_speed.py`, same 5 prompts and 768 tokens as Bonsai, 16K context, reasoning effort low because Qwen4's template rejects `medium`). Desktop used about 4 GB of VRAM during this sweep:
+
+| File | Experts in RAM (layers) | Expert cache | MTP draft | Tokens/s |
+|---|---|---|---|---|
+| UD-IQ3_XXS | 2 | – | off | 58.0 |
+| UD-IQ3_XXS | 2 | – | 2 | 83.9 |
+| **UD-IQ3_XXS** | **4** | **1500 MiB** | **2** | **92.7** |
+| UD-IQ3_XXS | 4 | 2500 MiB | 2 | 92.7 |
+| UD-IQ3_XXS | 6 | 2000 MiB | 2 | 91.0 |
+| UD-IQ3_XXS | 8 | 3000 MiB | 2 | 90.4 |
+| UD-IQ4_XS | 10 | 1500 MiB | 2 | 83.5 |
+| UD-IQ4_XS | 12 | 2000 MiB | 2 | 75.1 |
+
+- **MTP drafting 2 tokens is worth about 45%** (58.0 to 83.9). Drafting 3 was slower in single-prompt tests (72.7 vs 75.4), as Unsloth reports. A draft cutoff of `--spec-draft-p-min 0.6` dropped it to 70.8, and `--moe-cache-cpu-share 0.3` changed nothing (91.5 vs 91.4).
+- **The expert cache makes RAM offload nearly free.** Without it, each RAM-resident layer costs about 2 tok/s (llama-bench tg128: 65.6 at 0 layers, 55.6 at 4). With a 1.5 GB cache, 8 layers in RAM still run at 90.
+- **IQ3_XXS beats IQ4_XS on speed here.** IQ4_XS needs about 3 GB more VRAM, so more of it sits in RAM. Its quality difference is untested.
+- **Without MTP or offload, llama-bench reaches 65.6 tok/s** (IQ3_XXS fully on the GPU at short context). The rest comes from drafting.
+
+**Context and VRAM.** Context is cheap: only 10 layers keep a full KV cache, about 25 MiB per 1K tokens (64K is 1.6 GB). `scripts/chat_qwen4.sh` reads free VRAM at start and picks the number of RAM-resident expert layers to fit. Measured with the script, 5-prompt client, reasoning low:
+
+| Context | Other VRAM in use | Experts in RAM (layers) | Tokens/s | Peak VRAM |
+|---|---|---|---|---|
+| 64K | 0.7 GB (fresh desktop) | 8 | 89.1 | 19.2 GB |
+| 128K | 0.7 GB | 14 | 84.1 | 19.4 GB |
+| 64K | 4.7 GB (desktop + 4 GB test allocation) | 22 | 73.4 | 19.3 GB |
+| 128K | 4.7 GB | – | refuses to start | – |
+
+**Gotchas:**
+
+- **Use `--load-mode none`.** With the default mmap loading and RAM under pressure (about 28 GB of swap in use at the time), the server sat at 100% CPU for over 5 minutes without finishing. With `none` it loads in 12-30 s.
+- **Don't overfill VRAM.** A 128K run with too few experts in RAM spilled past VRAM and ran at 22.8 tok/s. An earlier attempt hung at load, and the desktop session restarted later (cause not confirmed). The launch script refuses to start rather than overflow.
+- **llama.cpp's `--fit` doesn't help here.** It aborts when any `-ot` is set. Without the `-ot`, it picked a split that ran at 77.6 tok/s (64K) and 37.7 (128K), against 89 and 84 for the script's choice.
+- **Reasoning effort is `xhigh`, `high` (default), `low` or `off`.** Passing `medium` returns HTTP 500 from the chat template.
+
+Quality, from the 12-task smoke test above: 9/9 at both reasoning levels. Slovenian at default reasoning read as correct and natural. At low reasoning it made small slips ("ekpipe", "kakšna pomembna sestanka"). Not checked by a native speaker.
 
 ### Backend and settings
 
@@ -206,6 +252,7 @@ Small models that answer fixed questions about a text, image or audio clip with 
 | 2026-11-25 | Report only leak-free ARTUR numbers | Some dialogue sessions were split across train and test |
 | 2026-11-25 | Add Ternary Bonsai 2.5 27B as the fast chat model, keep Qwen3.8-27B for Slovenian | 2.5x the tokens/s and half the answer time, same checks passed; Slovenian clearly worse |
 | 2026-11-25 | Bonsai on the PrismML fork with Q2_0-mtp, drafting 2 tokens | 89 tok/s vs 77 on stock llama.cpp; PTQ1_0 drafting is slow on HIP |
+| 2026-12-05 | Qwen4-35B-A3B UD-IQ3_XXS becomes the fast chat model, with MTP 2, a 1.5 GB expert cache and RAM offload sized from free VRAM | 89 tok/s at 64K, fastest time to answer (22 s at reasoning low, 37 s default), 6/6 tool calls in 5.5 s |
 
 ## Open follow-ups
 

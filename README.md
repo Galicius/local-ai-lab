@@ -10,7 +10,8 @@ Everything here is backed by runnable scripts in [`scripts/`](scripts/) and raw 
 
 | Workload | Best setup found | Measured result | Run it |
 |---|---|---|---|
-| **Fast chat, code & tool calling** | [Ternary Bonsai 2.5 27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) `Q2_0-mtp` on PrismML's `llama.cpp` fork (ROCm) | **~90 tok/s**, 9/9 checks in **41 s**, 6/6 tool calls in **6.6 s** | [`scripts/chat_bonsai.sh`](scripts/chat_bonsai.sh) |
+| **Fast chat, code & tool calling** | [Qwen4-35B-A3B](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) `UD-IQ3_XXS` with MTP drafting and a GPU expert cache, upstream `llama.cpp` (ROCm) | **~89 tok/s at 64K context**, 9/9 checks in **22 s** (reasoning low), 6/6 tool calls in **5.5 s** | [`scripts/chat_qwen4.sh`](scripts/chat_qwen4.sh) |
+| **Fast chat with less VRAM** | [Ternary Bonsai 2.5 27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) `Q2_0-mtp` on PrismML's `llama.cpp` fork (ROCm) | **~90 tok/s**, 9/9 checks in **41 s**, 6/6 tool calls in **6.6 s** | [`scripts/chat_bonsai.sh`](scripts/chat_bonsai.sh) |
 | **Slovenian chat & writing** | Qwen3.8-27B `IQ4_XS` on upstream `llama.cpp` (ROCm) | **35 tok/s**, 9/9 checks in **77 s**, 6/6 tool calls in **17.5 s** | [`scripts/chat.sh`](scripts/chat.sh) |
 | **Slovenian speech-to-text** | Whisper `large-v3-turbo` fully fine-tuned on ARTUR 1.0 (PyTorch ROCm) | **6.23% WER** on leak-free held-out speakers (stock **18.77%**), **203x realtime** | [`scripts/artur_eval.py`](scripts/artur_eval.py) |
 | **Text-to-video** | Wan 2.2 TI2V-5B `Q8_0` GGUF in ComfyUI | **5 s @ 1280×704** in **~9 min** (534 s) | [`scripts/video_ui.sh`](scripts/video_ui.sh) |
@@ -21,7 +22,10 @@ Everything here is backed by runnable scripts in [`scripts/`](scripts/) and raw 
 ## Daily drivers
 
 ```bash
-# Fast English, code & tool-calling server at http://127.0.0.1:8080 (64K context; LONG=1 for 128K)
+# Fastest chat, code & tool-calling server at http://127.0.0.1:8080 (64K context; CTX=131072 for 128K)
+scripts/chat_qwen4.sh
+
+# Bonsai: smaller (7 GiB), for when other GPU apps hold VRAM (64K context; LONG=1 for 128K)
 scripts/chat_bonsai.sh
 
 # Better Slovenian chat server at http://127.0.0.1:8080 (16K context)
@@ -38,7 +42,17 @@ scripts/remote.sh up|down|status
 
 ## Key findings
 
-### 1. Fast LLMs on RDNA3: Bonsai + MTP drafting (and the `PTQ1_0` trap)
+### 1. Qwen4-35B-A3B on a 20 GB card: MTP drafting plus a GPU expert cache
+
+Qwen4-35B-A3B's smallest sensible GGUF (`UD-IQ3_XXS`, 16 GiB of transformer weights plus a 10.7 GiB embedding table kept on disk) doesn't fit the card with context. Three flags on upstream `llama.cpp` get it to **~89 tok/s at 64K context** on [`scripts/server_speed.py`](scripts/server_speed.py)-style prompts:
+
+- `--spec-type draft-mtp --spec-draft-n-max 2` uses the MTP layer built into the file: **58 → 84 tok/s**.
+- `-ncmoe N` keeps the experts of N layers in system RAM, and `--moe-cache-mib 1500` caches the ones in use on the GPU. Without the cache each RAM layer costs 2-2.5 tok/s (llama-bench); with it, 8 layers in RAM still run at 90 tok/s with drafting.
+- `--load-mode none` avoids a multi-minute mmap stall when RAM is under pressure.
+
+[`scripts/chat_qwen4.sh`](scripts/chat_qwen4.sh) picks N from the VRAM free at start: 89 tok/s at 64K and 84 at 128K on an idle desktop, 73 at 64K with 4 GB of VRAM taken by other apps. It passed 9/9 checks in 22 s (reasoning low) and 6/6 tool calls in 5.5 s, faster to answer than Bonsai below. Details are in [RESULTS.md](RESULTS.md#qwen4-35b-a3b-added-2026-12-05).
+
+### 2. Fast LLMs on RDNA3: Bonsai + MTP drafting (and the `PTQ1_0` trap)
 
 [Ternary Bonsai 2.5 27B](https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF) is PrismML's ternary (`-1/0/+1`) build of Qwen3.8-27B (`7.1 GiB` in `Q2_0`), with `-mtp` files that bundle a multi-token-prediction draft head for speculative decoding. On PrismML's `llama.cpp` fork with a [two-line HIP patch](patches/prism-llama.cpp-hip-events.patch), drafting 2 tokens ahead pushes real-prompt generation on [`scripts/server_speed.py`](scripts/server_speed.py) from **47.3 tok/s** (stock, no draft) to **89.4 tok/s** (`Q2_0-mtp`) and **90.6 tok/s** (`PQ2_0-mtp`).
 
@@ -52,7 +66,7 @@ Five things stood out from the LLM tests:
 - **ROCm beats Vulkan ~2× on Qwen, not on Gemma.** ROCm leads Vulkan on Qwen3.8 `IQ4_XS` (`35.4` vs `17.1` tok/s) and Qwen3.6 `IQ4_XS` (`95` vs `44.5` tok/s), whereas `gemma-4-26B Q4_K_XL` ran faster on Vulkan (`94.5` vs `84` tok/s, though with weak Slovenian and an arithmetic timeout).
 - **Context budget:** Counting ~2.9 GB of desktop VRAM, Bonsai `Q2_0-mtp` fits **64K** (`f16` KV cache) in **15.6 GB** at ~89 tok/s, and **128K** (`q8_0` KV via `LONG=1`) in **16.6 GB** at **79.4 tok/s**. `128K` in `f16` hits the 20.0 GB limit and `256K` fails to load.
 
-### 2. Slovenian speech-to-text: cutting Whisper errors by two thirds
+### 3. Slovenian speech-to-text: cutting Whisper errors by two thirds
 
 Fully fine-tuning all 809M parameters of `openai/whisper-large-v3-turbo` on the **ARTUR 1.0** corpus (25,265 clips, 6,000 steps, `float32` weights, 178 min, 16.7 GiB peak VRAM) cuts word error rate on unseen speakers by roughly two thirds while running at **203x realtime**.
 
@@ -64,12 +78,12 @@ Fully fine-tuning all 809M parameters of `openai/whisper-large-v3-turbo` on the 
   1. **Numbers are spelled out as words.** ARTUR transcripts write numbers as words, so the fine-tune outputs *"triindvajset pika petintrideset"* instead of *"23.35"*. On FLEURS clips *without* digits (678 clips), WER improves **20.0% → 13.7%**; on clips *with* digits (156 clips), it scores **29.8% vs 22.6%**. A real transcription tool needs a number-normalizing post-processor.
   2. **Clean dialogue is still unmeasured.** The leak-free subset contains almost no multi-speaker dialogue or overlapping speech (`scripts/artur_prepare.py` is already patched for session-grouped splits, pending a retrain). Also, a LoRA trained on FLEURS hurt ARTUR performance for 33 of 46 speakers and was dropped.
 
-### 3. Text-to-video & multimodal classification
+### 4. Text-to-video & multimodal classification
 
 - **Wan 2.2 TI2V-5B (`Q8_0` GGUF, `umt5` fp8, 24 fps, 20 steps)** in ComfyUI renders `960×544` (2 s / 49 frames) in **87 s**, `1280×704` (2 s) in **144 s**, and `1280×704` (5 s / 121 frames) in **534 s (~9 min)** — provided ComfyUI runs with `--reserve-vram 6` and uses **VAE Decode (Tiled)** (`tile_size=512`) at 1280×704. Sample outputs are in [`results/video_samples/`](results/video_samples/).
 - **Liquid AI `d1-Omni-2B` (`Q8_0`, `llama.cpp` ROCm)** answers fixed multiple-choice and yes/no prompts over text, images, and audio using calibrated choice probabilities (`output_tokens: 0`) instead of free-text generation. In a small smoke test ([`scripts/liquid_decision_slovenian.py`](scripts/liquid_decision_slovenian.py)), it scored **20/20** on Slovenian text screenshots, **16/20** on Slovenian support tickets, and **5/6** on FLEURS audio.
 
-### 4. Remote access
+### 5. Remote access
 
 [`scripts/remote.sh`](scripts/remote.sh) manages transient `systemd` user units for chat (`Qwen3.8-27B` with `--sleep-idle-seconds 300`, unloading after 5 idle minutes to free VRAM for video) and ComfyUI, each fronted by [`scripts/auth_proxy.py`](scripts/auth_proxy.py) and exposed via Cloudflare quick tunnels:
 
@@ -102,7 +116,7 @@ Tunnel URLs rotate on every `remote.sh up`, services stop on reboot, and the gen
 | PyTorch | `2.14.1+rocm7.2` wheel (bundles its own ROCm 7.2), Python 3.12 |
 | Python packages | `transformers 5.22.1`, `peft 0.21.2`, `accelerate 1.15.0`, `datasets 5.1.0`, `jiwer 4.0.0` |
 | Vulkan | Mesa 26.2 RADV (used only for comparisons; ROCm is faster for most models here) |
-| `llama.cpp` | upstream `9e2a04a` (2026-11-04), plus the [PrismML fork](https://github.com/PrismML-Eng/llama.cpp) `910442b` for Bonsai |
+| `llama.cpp` | upstream `9e2a04a` (2026-11-04); upstream `e339c7d` (2026-12-04) in `third_party/llama.cpp-master` for Qwen4; plus the [PrismML fork](https://github.com/PrismML-Eng/llama.cpp) `910442b` for Bonsai |
 | `whisper.cpp` | `4da27c4` (2026-11-03) |
 | ComfyUI | `7ad7adb` (2026-11-04) with ComfyUI-GGUF |
 
@@ -129,13 +143,22 @@ cmake -S third_party/prism-llama.cpp -B third_party/prism-llama.cpp/build-hip -D
   -DCMAKE_HIP_FLAGS=--rocm-path=/opt/rocm -DCMAKE_BUILD_TYPE=Release -DLLAMA_USE_PREBUILT_UI=OFF
 cmake --build third_party/prism-llama.cpp/build-hip -j16 --target llama-server llama-bench
 
+# Upstream master for Qwen4 (support landed in 74e7f44), as a second worktree
+git -C third_party/llama.cpp worktree add --detach ../llama.cpp-master origin/master
+cmake -S third_party/llama.cpp-master -B third_party/llama.cpp-master/build-hip -DGGML_HIP=ON -DAMDGPU_TARGETS=gfx1100 \
+  -DCMAKE_HIP_FLAGS=--rocm-path=/opt/rocm -DCMAKE_BUILD_TYPE=Release
+cmake --build third_party/llama.cpp-master/build-hip -j16 --target llama-server llama-bench
+
 # Models
 scripts/fetch_llms.sh
+.venv/bin/hf download unsloth/Qwen4-35B-A3B-GGUF --include 'UD-IQ3_XXS/*' --local-dir models/Qwen4-35B-A3B-GGUF
 .venv/bin/hf download prism-ml/Ternary-Bonsai-2.5-27B-GGUF Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf \
   --local-dir models/Ternary-Bonsai-2.5-27B-GGUF
 ```
 
 ### Gotchas that cost time
+
+- **Qwen4: load with `--load-mode none` and never overfill VRAM.** mmap loading stalled for minutes under RAM pressure, and spilling past VRAM cut speed to ~23 tok/s. [`scripts/chat_qwen4.sh`](scripts/chat_qwen4.sh) sizes the RAM offload from free VRAM. Its reasoning effort takes `xhigh`/`high`/`low`/`off`; `medium` returns HTTP 500.
 
 - **HIP builds need `-DCMAKE_HIP_FLAGS=--rocm-path=/opt/rocm`** on CachyOS/Arch.
 - **Load Whisper in `float32` for training.** In `float16`, Adam's `eps` rounds to zero and weights turn `NaN`.

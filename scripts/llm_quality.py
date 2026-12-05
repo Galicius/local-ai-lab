@@ -15,7 +15,11 @@ Q36 = "models/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-"
 Q38 = "models/Qwen3.8-27B-GGUF/Qwen3.8-27B-UD-"
 BON = "models/Ternary-Bonsai-2.5-27B-GGUF/Ternary-Bonsai-2.5-27B-Q2_0-mtp.gguf"
 MTP2 = ["-fa", "on", "--min-p", "0", "--spec-type", "draft-mtp", "--spec-draft-n-min", "0", "--spec-draft-n-max", "2", "--spec-draft-p-min", "0"]
-BUILDS = {"hip": "llama.cpp/build-hip", "vulkan": "llama.cpp/build-vulkan", "prism-hip": "prism-llama.cpp/build-hip"}
+BUILDS = {"hip": "llama.cpp/build-hip", "vulkan": "llama.cpp/build-vulkan", "prism-hip": "prism-llama.cpp/build-hip",
+          "master-hip": "llama.cpp-master/build-hip"}
+Q4 = "models/Qwen4-35B-A3B-GGUF/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf"
+Q4ARGS = ["-fa", "on", "--min-p", "0", "--load-mode", "none", "--lazy-mode", "on", "-ot", "per_layer_token_embd=CPU",
+          "-ncmoe", "6", "--moe-cache-mib", "1500", "--spec-type", "draft-mtp", "--spec-draft-n-max", "2"]
 MODELS = [
     ("Qwen3.6-35B IQ4_XS", "hip", Q36 + "IQ4_XS.gguf", []),
     ("Qwen3.6-35B Q4_K_XL ncmoe8", "hip", Q36 + "Q4_K_XL.gguf", ["-ncmoe", "8"]),
@@ -23,6 +27,8 @@ MODELS = [
     ("Qwen3.8-27B Q4_K_XL", "hip", Q38 + "Q4_K_XL.gguf", []),
     ("Bonsai-2.5-27B Q2_0 MTP2 fork", "prism-hip", BON, MTP2),
     ("Bonsai-2.5-27B Q2_0 MTP2 fork medium", "prism-hip", BON, MTP2 + ["--reasoning-effort", "medium"]),
+    ("Qwen4-35B IQ3_XXS MTP2", "master-hip", Q4, Q4ARGS),
+    ("Qwen4-35B IQ3_XXS MTP2 low", "master-hip", Q4, Q4ARGS + ["--reasoning-effort", "low"]),
     ("gemma-4-26B Q4_K_XL", "vulkan", "models/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf", []),
 ]
 # (id, prompt, regex the final answer must match, or None for manual review)
